@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ph.launched/domains",
+  "title": "Launched — Philippine .ph Domains",
+  "description": "Check Philippine .ph domain availability, VAT-inclusive PHP pricing, and place domain orders.",
+  "version": "1.0.0",
+  "websiteUrl": "https://launched.ph/developers/agents",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://launched.ph/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://launched.ph/api/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/kaizen-brands/launched-agent",
+    "source": "github"
+  }
+}

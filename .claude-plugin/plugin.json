@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "launched",
+  "version": "1.0.0",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://launched.ph/privacy",
+  "description": "Check Philippine .ph domain availability with VAT-inclusive PHP pricing and register .ph, .com.ph, .net.ph and .org.ph domains on Launched (launched.ph).",
+  "author": {
+    "name": "Launched",
+    "url": "https://launched.ph"
+  },
+  "homepage": "https://launched.ph/developers/agents",
+  "repository": "https://github.com/kaizen-brands/launched-agent"
+}

@@ -1,0 +1,33 @@
+{
+  "product": {
+    "name": "Launched",
+    "slug": "launched",
+    "domain": "launched.ph",
+    "url": "https://launched.ph",
+    "pricing_url": "https://launched.ph/pricing",
+    "contact_email": "support@launched.ph",
+    "contact_page": "https://launched.ph/faq",
+    "privacy_url": "https://launched.ph/privacy",
+    "terms_url": "https://launched.ph/terms",
+    "developers_url": "https://launched.ph/developers/agents"
+  },
+  "copy": {
+    "tagline_40c": "Philippine .ph domains in minutes",
+    "tagline_60c": "Check and register .ph domains with transparent PHP pricing",
+    "mcp_description_100c": "Check Philippine .ph domain availability, VAT-inclusive PHP pricing, and place domain orders.",
+    "awesome_list_bullet": "- [Launched](https://launched.ph) - Check Philippine .ph domain availability with VAT-inclusive PHP pricing and register domains via remote OAuth MCP or REST API.",
+    "description_160c": "Check Philippine .ph, .com.ph, .net.ph, and .org.ph domain availability with transparent VAT-inclusive PHP pricing and register domains directly from your AI assistant.",
+    "description_500c": "Launched (launched.ph) is a Philippine domain registrar built for businesses and developers registering .ph, .com.ph, .net.ph, and .org.ph domain names with straightforward VAT-inclusive PHP pricing (2,999 PHP first year, 3,299 PHP annual renewal) and optional simple websites.\n\nIts remote Streamable HTTP MCP server and REST API let AI assistants check live registry availability, compare endings for a business name, place spend-capped orders on an OAuth-authorized account, and track domain fulfillment. Sensitive actions such as saving renewal cards, changing passwords or 2FA, transfers, and registrant contact edits remain human-only in the browser."
+  },
+  "assets": {
+    "logo_square_512": "https://launched.ph/brand/icon-512.png",
+    "og_image_1200x630": "https://launched.ph/opengraph-image"
+  },
+  "agent_and_mcp": {
+    "oauth_mcp_endpoint": "https://launched.ph/mcp",
+    "public_mcp_endpoint": "https://launched.ph/api/mcp",
+    "server_card_url": "https://launched.ph/.well-known/mcp/server-card.json",
+    "openapi_url": "https://launched.ph/api/v1/openapi.json",
+    "llms_txt_url": "https://launched.ph/llms.txt"
+  }
+}

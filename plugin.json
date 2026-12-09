@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "launched",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Check Philippine .ph domain availability with VAT-inclusive PHP pricing and buy .ph, .com.ph, .net.ph and .org.ph names on Launched (launched.ph).",
+  "author": {
+    "name": "Launched",
+    "url": "https://launched.ph"
+  },
+  "homepage": "https://launched.ph/developers/agents",
+  "keywords": [
+    "philippines",
+    "dot-ph",
+    "domains",
+    "registrar",
+    "mcp"
+  ],
+  "repository": "https://github.com/kaizen-brands/launched-agent"
+}

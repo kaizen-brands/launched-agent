@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "launched-agent",
+  "description": "Official Launched plugin marketplace for Philippine .ph domain availability and registration in Claude Code.",
+  "owner": {
+    "name": "Launched",
+    "url": "https://launched.ph"
+  },
+  "plugins": [
+    {
+      "name": "launched",
+      "description": "Check Philippine .ph domain availability with VAT-inclusive PHP pricing and register .ph domains on Launched (launched.ph).",
+      "author": {
+        "name": "Launched",
+        "url": "https://launched.ph"
+      },
+      "source": "./"
+    }
+  ]
+}

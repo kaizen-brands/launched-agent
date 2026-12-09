@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "launched": {
+      "type": "http",
+      "url": "https://launched.ph/mcp"
+    }
+  }
+}

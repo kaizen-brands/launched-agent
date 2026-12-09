@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate plugin manifests
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { readFileSync, statSync } = require('node:fs');
+
+          function readManifest(path) {
+            const manifest = JSON.parse(readFileSync(path, 'utf8'));
+            assert.ok(manifest && typeof manifest === 'object' && !Array.isArray(manifest), path);
+            return manifest;
+          }
+
+          const plugin = readManifest('plugin.json');
+          assert.equal(plugin.name, 'launched');
+          assert.match(plugin.version, /^\d+\.\d+\.\d+(?:[-+][\w.+-]+)?$/);
+
+          const gemini = readManifest('gemini-extension.json');
+          for (const path of ['.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', 'gemini-extension.json']) {
+            const manifest = path === 'gemini-extension.json' ? gemini : readManifest(path);
+            assert.equal(manifest.name, plugin.name, path);
+            assert.equal(manifest.version, plugin.version, path);
+          }
+
+          const marketplace = readManifest('.claude-plugin/marketplace.json');
+          assert.ok(marketplace.plugins.some(entry => entry.name === plugin.name && entry.source === './'));
+
+          const server = readManifest('server.json');
+          assert.equal(server.version, plugin.version, 'server.json');
+          assert.ok(server.description.length <= 100, 'server.json description exceeds 100 chars');
+
+          const oauthEndpoint = 'https://launched.ph/mcp';
+          assert.equal(gemini.mcpServers.launched.httpUrl, oauthEndpoint, 'gemini-extension.json');
+          for (const path of ['.mcp.json', 'mcp.json']) {
+            const entry = readManifest(path).mcpServers.launched;
+            assert.equal(entry.type, 'http', path);
+            assert.equal(entry.url, oauthEndpoint, path);
+          }
+          assert.ok(server.remotes.some(remote => remote.type === 'streamable-http' && remote.url === oauthEndpoint));
+          assert.ok(Array.isArray(readManifest('glama.json').maintainers), 'glama.json');
+          assert.ok(statSync('skills/launched/SKILL.md').size > 0, 'Launched skill is empty');
+          assert.ok(statSync('.claude-plugin/icon.png').size > 0, 'Claude icon missing');
+          console.log('Launched plugin manifests and skill passed validation');
+          NODE

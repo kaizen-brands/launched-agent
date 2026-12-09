@@ -1,0 +1,10 @@
+{
+  "name": "launched",
+  "version": "1.0.0",
+  "description": "Check Philippine .ph domain availability with VAT-inclusive PHP pricing and buy .ph domains on Launched (launched.ph).",
+  "mcpServers": {
+    "launched": {
+      "httpUrl": "https://launched.ph/mcp"
+    }
+  }
+}
