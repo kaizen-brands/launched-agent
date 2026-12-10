@@ -5,7 +5,17 @@
   "license": "MIT",
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://launched.ph/privacy",
+  "termsOfServiceUrl": "https://launched.ph/terms",
+  "supportUrl": "https://launched.ph/developers/agents",
+  "documentationUrl": "https://launched.ph/developers/agents",
   "description": "Check Philippine .ph domain availability with VAT-inclusive PHP pricing and register .ph, .com.ph, .net.ph and .org.ph domains on Launched (launched.ph).",
+  "keywords": [
+    "domains",
+    ".ph",
+    "philippines",
+    "domain-registration",
+    "mcp"
+  ],
   "author": {
     "name": "Launched",
     "url": "https://launched.ph"
